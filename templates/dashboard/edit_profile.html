@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}Profilni tahrirlash — MyBlog{% endblock %}
+
+{% block navbar %}
+<nav class="navbar">
+    <a href="{% url 'home' %}" class="navbar-brand">
+        <span class="brand-dot"></span>
+        MyBlog
+    </a>
+    <div class="navbar-actions">
+        <a href="{% url 'my_profile' %}" class="btn btn-ghost btn-nav">
+            <i class="ti ti-arrow-left"></i> Profilga qaytish
+        </a>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="edit-content">
+    <div class="edit-card">
+
+        <div class="edit-title">Profilni tahrirlash</div>
+
+        <div class="avatar-edit-row">
+            <div class="avatar-edit-preview">
+                {% if request.user.avatar %}
+                    <img src="{{ request.user.avatar.url }}" alt="avatar">
+                {% else %}
+                    <span>{{ request.user.username|first|upper }}</span>
+                {% endif %}
+            </div>
+            <div class="avatar-edit-actions">
+                <div class="avatar-edit-name">{{ request.user.username }}</div>
+                {% if request.user.avatar %}
+                <form method="POST" action="{% url 'delete_avatar' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="link-danger">
+                        <i class="ti ti-trash"></i> Avatarni o'chirish
+                    </button>
+                </form>
+                {% else %}
+                <span class="avatar-edit-hint">Avatar o'rnatilmagan</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+
+            <div class="field">
+                <label for="avatar">Yangi avatar</label>
+                <input type="file" id="avatar" name="avatar" accept="image/*" class="file-input">
+            </div>
+
+            <div class="field">
+                <label for="full_name">To'liq ism</label>
+                <div class="input-wrap">
+                    <i class="ti ti-user input-icon"></i>
+                    <input type="text" id="full_name" name="full_name"
+                           value="{{ form.full_name.value|default:'' }}" required>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="username">Username</label>
+                <div class="input-wrap">
+                    <i class="ti ti-at input-icon"></i>
+                    <input type="text" id="username" name="username"
+                           value="{{ form.username.value|default:'' }}" required>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="bio">Bio</label>
+                <textarea id="bio" name="bio" rows="3" maxlength="200"
+                          class="textarea-input" placeholder="O'zingiz haqingizda...">{{ form.bio.value|default:'' }}</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="ti ti-device-floppy"></i> Saqlash
+            </button>
+        </form>
+
+    </div>
+</div>
+{% endblock %}

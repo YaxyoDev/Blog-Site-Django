@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}Qidiruv — MyBlog{% endblock %}
+
+{% block navbar %}
+    {% include 'partials/_navbar.html' with active='search' %}
+{% endblock %}
+
+{% block content %}
+<div class="search-content">
+
+    <form method="GET" action="{% url 'search' %}" class="search-bar">
+        <i class="ti ti-search search-bar-icon"></i>
+        <input type="text" name="q" value="{{ query }}" placeholder="Foydalanuvchini qidiring..." autofocus>
+        <button type="submit" class="btn btn-primary search-btn">Qidirish</button>
+    </form>
+
+    {% if query %}
+    <div class="search-section-title">"{{ query }}" bo'yicha natijalar</div>
+        {% if results %}
+        <div class="user-list">
+            {% for u in results %}
+            <a href="{% url 'channel_profile' u.username %}" class="user-row">
+                <div class="user-row-avatar">
+                    {% if u.avatar %}
+                        <img src="{{ u.avatar.url }}" alt="avatar">
+                    {% else %}
+                        {{ u.username|first|upper }}
+                    {% endif %}
+                </div>
+                <div class="user-row-meta">
+                    <div class="user-row-username">{{ u.username }}</div>
+                    <div class="user-row-name">{{ u.full_name }}</div>
+                </div>
+                <i class="ti ti-chevron-right"></i>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="search-empty">
+            <i class="ti ti-mood-empty"></i>
+            <p>Hech narsa topilmadi</p>
+        </div>
+        {% endif %}
+    {% endif %}
+
+    {% if history %}
+    <div class="search-section-head">
+        <div class="search-section-title">Qidiruv tarixi</div>
+        <form method="POST" action="{% url 'clear_search_history' %}">
+            {% csrf_token %}
+            <button type="submit" class="link-danger">
+                <i class="ti ti-trash"></i> Tozalash
+            </button>
+        </form>
+    </div>
+    <div class="history-list">
+        {% for item in history %}
+        <div class="history-row">
+            <a href="{% url 'search' %}?q={{ item.query|urlencode }}" class="history-link">
+                <i class="ti ti-history"></i> {{ item.query }}
+            </a>
+            <form method="POST" action="{% url 'delete_search_item' item.id %}">
+                {% csrf_token %}
+                <button type="submit" class="history-del" title="O'chirish">
+                    <i class="ti ti-x"></i>
+                </button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

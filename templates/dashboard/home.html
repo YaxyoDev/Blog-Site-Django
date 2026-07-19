@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}Bosh sahifa — MyBlog{% endblock %}
+
+{% block navbar %}
+    {% include 'partials/_navbar.html' with active='home' %}
+{% endblock %}
+
+{% block content %}
+<div class="feed-content">
+
+    <div class="feed-stats">
+        <div class="stat-card">
+            <div class="stat-num">{{ posts_count }}</div>
+            <div class="stat-label">Postlar</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num">{{ followers_count }}</div>
+            <div class="stat-label">Kuzatuvchilar</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num">{{ following_count }}</div>
+            <div class="stat-label">Kuzatilmoqda</div>
+        </div>
+    </div>
+
+    {% for post in posts %}
+    <article class="post-card">
+        <header class="post-head">
+            <a href="{% if post.owner == request.user %}{% url 'my_profile' %}{% else %}{% url 'channel_profile' post.owner.username %}{% endif %}" class="post-author">
+                <div class="post-avatar">
+                    {% if post.owner.avatar %}
+                        <img src="{{ post.owner.avatar.url }}" alt="avatar">
+                    {% else %}
+                        {{ post.owner.username|first|upper }}
+                    {% endif %}
+                </div>
+                <div>
+                    <div class="post-username">{{ post.owner.username }}</div>
+                    <div class="post-time">{{ post.created_at|date:"d M Y, H:i" }}</div>
+                </div>
+            </a>
+        </header>
+
+        <div class="post-photo">
+            <img src="{{ post.photo.url }}" alt="post">
+        </div>
+
+        <div class="post-actions">
+            <form method="POST" action="{% url 'toggle_like' post.id %}">
+                {% csrf_token %}
+                <button type="submit" class="icon-btn {% if post.id in liked_post_ids %}liked{% endif %}">
+                    {% if post.id in liked_post_ids %}
+                        <i class="ti ti-heart-filled"></i>
+                    {% else %}
+                        <i class="ti ti-heart"></i>
+                    {% endif %}
+                    <span>{{ post.likes.count }}</span>
+                </button>
+            </form>
+            <div class="icon-btn">
+                <i class="ti ti-message-circle"></i>
+                <span>{{ post.comments.count }}</span>
+            </div>
+        </div>
+
+        {% if post.description %}
+        <div class="post-desc">
+            <b>{{ post.owner.username }}</b> {{ post.description }}
+        </div>
+        {% endif %}
+
+        {% if post.comments.all %}
+        <div class="post-comments">
+            {% for comment in post.comments.all %}
+            <div class="comment">
+                <b>{{ comment.owner.username }}</b> {{ comment.comment_text }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'add_comment' post.id %}" class="comment-form">
+            {% csrf_token %}
+            <input type="text" name="comment_text" placeholder="Izoh qoldiring..." maxlength="100" required>
+            <button type="submit" class="btn-comment">Yuborish</button>
+        </form>
+    </article>
+    {% empty %}
+    <div class="posts-empty">
+        <div class="empty-icon"><i class="ti ti-news"></i></div>
+        <h3>Lentangiz bo'sh</h3>
+        <p>Birovni kuzating yoki birinchi postingizni joylang</p>
+        <a href="{% url 'create_post' %}" class="btn btn-primary" style="max-width:220px;margin:1rem auto 0;">
+            <i class="ti ti-plus"></i> Post joylash
+        </a>
+    </div>
+    {% endfor %}
+
+</div>
+{% endblock %}

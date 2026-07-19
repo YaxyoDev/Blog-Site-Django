@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Yangi post — MyBlog{% endblock %}
+
+{% block navbar %}
+    {% include 'partials/_navbar.html' with active='create' %}
+{% endblock %}
+
+{% block content %}
+<div class="edit-content">
+    <div class="edit-card">
+
+        <div class="edit-title">Yangi post</div>
+
+        <form method="POST" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+
+            <div class="field">
+                <label for="photo">Rasm</label>
+                <input type="file" id="photo" name="photo" accept="image/*" class="file-input" required>
+            </div>
+
+            <div class="field">
+                <label for="description">Tavsif</label>
+                <textarea id="description" name="description" rows="3" maxlength="200"
+                          class="textarea-input" placeholder="Post haqida yozing...">{{ form.description.value|default:'' }}</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="ti ti-send"></i> Joylash
+            </button>
+        </form>
+
+    </div>
+</div>
+{% endblock %}

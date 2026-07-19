@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MyBlog{% endblock %}</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    {% if messages %}
+    <div class="alerts-wrapper" id="alerts-wrapper">
+        {% for message in messages %}
+        <div class="alert alert-{% if message.tags == 'error' %}error{% else %}success{% endif %}" onclick="this.remove()">
+            <i class="ti ti-{% if message.tags == 'error' %}alert-circle{% else %}circle-check{% endif %} alert-icon"></i>
+            <div class="alert-body">{{ message }}</div>
+            <i class="ti ti-x alert-close"></i>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% block navbar %}{% endblock %}
+
+    {% block content %}{% endblock %}
+
+    <script>
+        document.querySelectorAll('.alert').forEach(function(alert) {
+            setTimeout(function() {
+                alert.style.animation = 'alertFadeOut 0.3s ease forwards';
+                setTimeout(function() { alert.remove(); }, 300);
+            }, 5000);
+        });
+    </script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Kirish — MyBlog{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-card">
+
+        <div class="auth-logo">
+            <div class="icon"><i class="ti ti-user-circle"></i></div>
+        </div>
+        <div class="auth-title">Xush kelibsiz</div>
+        <div class="auth-sub">Hisobingizga kiring</div>
+
+        <form method="POST" novalidate>
+            {% csrf_token %}
+
+            <div class="field">
+                <label for="username">Username</label>
+                <div class="input-wrap">
+                    <i class="ti ti-at input-icon"></i>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="username"
+                        value="{{ username|default:'' }}"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="password">Parol</label>
+                <div class="input-wrap">
+                    <i class="ti ti-lock input-icon"></i>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="••••••••"
+                        autocomplete="current-password"
+                        required
+                    >
+                    <button type="button" class="toggle-password" onclick="togglePass('password', this)" tabindex="-1">
+                        <i class="ti ti-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="ti ti-login"></i> Kirish
+            </button>
+        </form>
+
+        <div class="auth-link-row">
+            Hisob yo'qmi? <a href="{% url 'register' %}">Ro'yxatdan o'tish</a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function togglePass(id, btn) {
+    var input = document.getElementById(id);
+    var icon  = btn.querySelector('i');
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'ti ti-eye-off';
+    } else {
+        input.type = 'password';
+        icon.className = 'ti ti-eye';
+    }
+}
+</script>
+{% endblock %}

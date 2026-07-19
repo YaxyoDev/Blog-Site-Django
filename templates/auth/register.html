@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block title %}Ro'yxatdan o'tish — MyBlog{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-card wide">
+
+        <div class="auth-logo">
+            <div class="icon"><i class="ti ti-user-plus"></i></div>
+        </div>
+        <div class="auth-title">Ro'yxatdan o'tish</div>
+        <div class="auth-sub">Yangi hisob yarating</div>
+
+        <form method="POST" novalidate>
+            {% csrf_token %}
+
+            <div class="field">
+                <label for="full_name">To'liq ism</label>
+                <div class="input-wrap">
+                    <i class="ti ti-user input-icon"></i>
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        placeholder="Abdulloh Karimov"
+                        value="{{ form.full_name.value|default:'' }}"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="username">Username</label>
+                <div class="input-wrap">
+                    <i class="ti ti-at input-icon"></i>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="abdulloh_k"
+                        value="{{ form.username.value|default:'' }}"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label for="password">Parol</label>
+                    <div class="input-wrap">
+                        <i class="ti ti-lock input-icon"></i>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="••••••••"
+                            autocomplete="new-password"
+                            required
+                        >
+                        <button type="button" class="toggle-password" onclick="togglePass('password', this)" tabindex="-1">
+                            <i class="ti ti-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="confirm_password">Tasdiqlash</label>
+                    <div class="input-wrap">
+                        <i class="ti ti-lock-check input-icon"></i>
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            name="confirm_password"
+                            placeholder="••••••••"
+                            autocomplete="new-password"
+                            required
+                        >
+                        <button type="button" class="toggle-password" onclick="togglePass('confirm_password', this)" tabindex="-1">
+                            <i class="ti ti-eye"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="ti ti-user-plus"></i> Hisob yaratish
+            </button>
+        </form>
+
+        <div class="auth-link-row">
+            Hisob bormi? <a href="{% url 'login' %}">Kirish</a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function togglePass(id, btn) {
+    var input = document.getElementById(id);
+    var icon  = btn.querySelector('i');
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'ti ti-eye-off';
+    } else {
+        input.type = 'password';
+        icon.className = 'ti ti-eye';
+    }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ profile_user.username }} — MyBlog{% endblock %}
+
+{% block navbar %}
+    {% include 'partials/_navbar.html' %}
+{% endblock %}
+
+{% block content %}
+<div class="profile-content">
+
+    <header class="profile-header">
+        <div class="profile-avatar">
+            {% if profile_user.avatar %}
+                <img src="{{ profile_user.avatar.url }}" alt="avatar">
+            {% else %}
+                <span>{{ profile_user.username|first|upper }}</span>
+            {% endif %}
+        </div>
+
+        <div class="profile-meta">
+            <div class="profile-top">
+                <h1 class="profile-username">{{ profile_user.username }}</h1>
+                <form method="POST" action="{% url 'toggle_follow' profile_user.username %}">
+                    {% csrf_token %}
+                    {% if is_following %}
+                    <button type="submit" class="btn btn-ghost btn-edit">
+                        <i class="ti ti-user-check"></i> Kuzatilmoqda
+                    </button>
+                    {% else %}
+                    <button type="submit" class="btn btn-primary btn-follow">
+                        <i class="ti ti-user-plus"></i> Kuzatish
+                    </button>
+                    {% endif %}
+                </form>
+            </div>
+
+            <div class="profile-stats">
+                <div class="pstat"><b>{{ posts_count }}</b> post</div>
+                <div class="pstat"><b>{{ followers_count }}</b> kuzatuvchi</div>
+                <div class="pstat"><b>{{ following_count }}</b> kuzatilmoqda</div>
+            </div>
+
+            <div class="profile-bio">
+                <div class="profile-fullname">{{ profile_user.full_name }}</div>
+                {% if profile_user.bio %}
+                <div class="profile-biotext">{{ profile_user.bio }}</div>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <div class="profile-divider"></div>
+
+    <div class="profile-tabbar">
+        <span class="tab active"><i class="ti ti-layout-grid"></i> POSTLAR</span>
+    </div>
+
+    {% if posts %}
+    <div class="posts-grid">
+        {% for post in posts %}
+        <div class="post-cell">
+            <img src="{{ post.photo.url }}" alt="post">
+            <div class="post-cell-overlay">
+                <span><i class="ti ti-heart-filled"></i> {{ post.likes.count }}</span>
+                <span><i class="ti ti-message-circle-filled"></i> {{ post.comments.count }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="posts-empty">
+        <div class="empty-icon"><i class="ti ti-camera"></i></div>
+        <h3>Hozircha post yo'q</h3>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}
